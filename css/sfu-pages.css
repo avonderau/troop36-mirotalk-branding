@@ -39,3 +39,10 @@ body,
 .site-header::before {
     display: none !important;
 }
+
+/* Upstream footer (social icons, Sponsor, GitHub star, FAQ, API Docs, Contact).
+   SHOW_FOOTER=false hides it only after Brand.js loads, and the 404/50X pages
+   render it regardless. The AGPL source links are in the About dialog. */
+#footer.site-footer {
+    display: none !important;
+}
