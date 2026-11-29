@@ -1,0 +1,14 @@
+--- a/app/src/config.js
++++ b/app/src/config.js
+@@ -2353,9 +2353,9 @@
+              * - These values should be tuned based on Node resources
+              * - Consider network plugin overhead (Calico, Cilium etc.)
+              */
+-            initialAvailableOutgoingBitrate: 2500000, // 2.5 Mbps initial bitrate
+-            minimumAvailableOutgoingBitrate: 1000000, // 1 Mbps minimum guaranteed
++            initialAvailableOutgoingBitrate: 1000000, // Troop 36: 1 Mbps start, BWE ramps up (was 2.5 Mbps)
++            minimumAvailableOutgoingBitrate: 300000, // Troop 36: 300 kbps floor for weak phone/home links (was 1 Mbps)
+             maxIncomingBitrate: 3000000, // 3 Mbps max per producer
+ 
+             /**
+              * Data Channel Settings (mediasoup 3.20.0+)
