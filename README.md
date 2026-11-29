@@ -21,6 +21,7 @@ released under the same license (see [LICENSE](LICENSE)).
 | `css/web-home.css`, `css/sfu-pages.css` | Overrides appended to the upstream stylesheets (WEB `home.css`; SFU `landing.css`, `login.css`, `waitingRoom.css`). |
 | `scripts/recolor_css.py` | Recolors an upstream stylesheet to the troop palette (blue accents to gold `#D9A740`, blue-gray backgrounds to forest green `#14271E`) and appends an override file. WEB `common.css` is recolored with nothing appended. |
 | `scripts/make_topo.py` | Generates the topographic contour background tiles in `images/`. |
+| `sfu/performance.patch` | MiroTalk SFU `app/src/config.js`: lower per-sender and minimum bitrate limits for a 2-core server. |
 | `sfu/branding.env` | MiroTalk SFU `.env` branding settings (configuration, no code changes). |
 | `web/` and `sfu/docker-compose.branding.yml` | Read-only mounts that put the files above into the stock containers. |
 | `images/` | Troop 36 logo, icons and backgrounds (see `images/README.md`). |
@@ -41,6 +42,7 @@ for f in landing login waitingRoom; do
   python3 scripts/recolor_css.py public/css/$f.css public/css/$f.css --append css/sfu-pages.css
 done
 cp -r images public/images/troop36
+cp app/src/config.template.js app/src/config.js && patch app/src/config.js < sfu/performance.patch
 # then merge sfu/branding.env into .env
 ```
 
