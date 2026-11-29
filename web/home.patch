@@ -1,0 +1,165 @@
+--- frontend/html/home.html
++++ frontend/html/home.html
+@@ -1,7 +1,7 @@
+ <!doctype html>
+ <html lang="en">
+     <head>
+-        <title>MiroTalk WEB - Open Source WebRTC Video SaaS Platform</title>
++        <title>Troop 36 Conferencing - Scouts BSA Troop 36</title>
+         <link rel="apple-touch-icon" href="../Images/apple-touch-icon.png" />
+         <link rel="icon" type="image/x-icon" href="../Images/favicon.ico" />
+ 
+@@ -15,7 +15,7 @@
+         <script defer src="../js/tooltips.js"></script>
+         <meta
+             name="description"
+-            content="Build your own video SaaS with MiroTalk WEB, an open-source self-hosted WebRTC platform for user accounts, meeting scheduling, dashboards, subscription plans, customer management and branded video communication."
++            content="Meeting portal for Scouts BSA Troop 36 (Lake Stevens, WA) leaders to schedule and host troop video meetings."
+         />
+ 
+         <!-- https://ogp.me -->
+@@ -62,42 +62,43 @@
+         <!-- Top navigation -->
+         <header class="landing-nav">
+             <a class="brand" href="/">
+-                <img id="brandLogo" src="../Images/logo.png" alt="MiroTalk logo" />
+-                <span id="brandName">MiroTalk</span>
++                <img id="brandLogo" src="../Images/troop36/logo.png" alt="Troop 36 logo" />
++                <span id="brandName">Troop 36 Conferencing</span>
+             </a>
+             <nav class="nav-links">
+-                <a class="nav-product" href="#how-it-works"><i class="uil uil-grid"></i> Product</a>
+-                <a id="navPricingBtn" href="/pricing"><i class="uil uil-tag-alt"></i> Pricing</a>
++                <a class="nav-product" href="https://troop36scouts.org"><i class="uil uil-estate"></i> Troop 36 website</a>
++                <a id="navPricingBtn" href="/pricing" hidden style="display: none !important"></a>
+                 <button type="button" class="nav-theme" data-theme-toggle aria-label="Switch to light mode">
+                     <i class="uil uil-sun"></i>
+                 </button>
+                 <button id="navSignInBtn" type="button" class="nav-signin">Sign in</button>
+-                <button id="navSignUpBtn" type="button" class="nav-cta">Start free</button>
++                <button id="navSignUpBtn" type="button" class="nav-cta" hidden style="display: none !important"></button>
+             </nav>
+         </header>
+         <div class="landing-grid">
+             <!-- Hero / value proposition -->
+             <section class="hero">
+-                <span class="hero-eyebrow"><i class="uil uil-shield-check"></i> Secure, browser-based meetings</span>
++                <span class="hero-eyebrow"><i class="uil uil-map-marker"></i> Scouts BSA Troop 36 &middot; Lake Stevens, WA</span>
+ 
+                 <h1 class="hero-title">
+-                    Schedule meetings.<br />
+-                    <span class="accent">Skip the complexity.</span>
++                    Troop meetings,<br />
++                    <span class="accent">wherever we are.</span>
+                 </h1>
+ 
+                 <p class="hero-subtitle">
+-                    <span id="brandNameSubtitle">MiroTalk WEB</span> gives you one place to create meeting rooms, invite
+-                    participants and launch secure video calls from any browser.
++                    <span id="brandNameSubtitle">Troop 36 Conferencing</span> is where Troop 36 leaders schedule and host video
++                    meetings for patrols, committees and the whole troop. Scouts and families just use the link in
++                    their invite.
+                 </p>
+ 
+                 <ul class="hero-features">
+                     <li><i class="uil uil-calendar-alt"></i> Schedule and manage rooms</li>
+                     <li><i class="uil uil-link"></i> Invite with a single link</li>
+-                    <li><i class="uil uil-lock-access"></i> Private by design</li>
++                    <li><i class="uil uil-lock-access"></i> Secure by design</li>
+                     <li><i class="uil uil-globe"></i> No downloads required</li>
+                 </ul>
+ 
+-                <div class="hero-actions">
++                <div class="hero-actions" hidden style="display: none !important">
+                     <button id="heroDemoBtn" type="button" class="hero-cta-primary" hidden>
+                         <i class="uil uil-play-circle"></i> Try live demo
+                     </button>
+@@ -112,17 +113,17 @@
+                 <div class="hero-trust">
+                     <span><i class="uil uil-check-circle"></i> Encrypted calls</span>
+                     <span><i class="uil uil-check-circle"></i> No media storage</span>
+-                    <span><i class="uil uil-check-circle"></i> Self-host ready</span>
++                    <span><i class="uil uil-check-circle"></i> Run by Troop 36</span>
+                 </div>
+ 
+-                <figure class="hero-mockup">
+-                    <figcaption><span></span> Everything you need, in one focused workspace</figcaption>
++                <figure class="hero-mockup" hidden style="display: none !important">
++                    <figcaption><span></span> Build Character. Build Community. Build Leaders.</figcaption>
+                     <img
+                         id="brandImage"
+                         src="../Images/mirotalk-web.png"
+                         data-theme-src-dark="../Images/mirotalk-web.png"
+                         data-theme-src-light="../Images/mirotalk-web-light.png"
+-                        alt="MiroTalk dashboard on desktop and mobile"
++                        alt="Troop 36, Lake Stevens, WA, since 1982"
+                     />
+                 </figure>
+             </section>
+@@ -130,12 +131,12 @@
+             <!-- Auth card -->
+             <div class="main">
+                 <div class="auth-intro">
+-                    <span class="auth-kicker">Your meeting workspace</span>
+-                    <h2>Ready when you are</h2>
+-                    <p>Create an account or sign in to manage your rooms.</p>
++                    <span class="auth-kicker">Troop 36 leaders</span>
++                    <h2>Sign in to host</h2>
++                    <p>Use the account the troop set up for you. Joining a meeting doesn't need an account.</p>
+                 </div>
+ 
+-                <div class="tab-header" role="tablist" aria-label="Account access">
++                <div class="tab-header" role="tablist" aria-label="Account access" hidden style="display: none !important">
+                     <button
+                         id="tabLogin"
+                         class="tab-btn active"
+@@ -329,7 +330,7 @@
+                     </section>
+                 </div>
+ 
+-                <div class="auth-badges">
++                <div class="auth-badges" hidden style="display: none !important">
+                     <span><i class="uil uil-shield-check"></i> Encrypted</span>
+                     <span><i class="uil uil-bolt"></i> No install</span>
+                     <span><i class="uil uil-check-circle"></i> Free to start</span>
+@@ -337,7 +338,7 @@
+             </div>
+         </div>
+ 
+-        <section id="how-it-works" class="workflow-band">
++        <section id="how-it-works" class="workflow-band" hidden style="display: none !important">
+             <div class="section-heading">
+                 <span>Simple by design</span>
+                 <h2>From idea to meeting in three steps</h2>
+@@ -365,7 +366,7 @@
+             </div>
+         </section>
+ 
+-        <section class="closing-cta">
++        <section class="closing-cta" hidden style="display: none !important">
+             <div>
+                 <span>Make your next meeting easier</span>
+                 <h2>Your workspace is only a minute away.</h2>
+@@ -378,15 +379,18 @@
+         <footer class="landing-footer">
+             <div class="landing-footer-inner">
+                 <p>
+-                    &copy; 2026 MiroTalk, all rights reserved
++                    &copy; Scouts BSA Troop 36 &middot; Built on
++                    <a href="https://github.com/miroslavpejic85/mirotalkwebrtc" target="_blank" rel="noopener">MiroTalk WEB</a>
++                    and
++                    <a href="https://github.com/miroslavpejic85/mirotalksfu" target="_blank" rel="noopener">MiroTalk SFU</a>
++                    (AGPLv3) &middot;
++                    <a href="https://github.com/avonderau/troop36-mirotalk-branding" target="_blank" rel="noopener">Source of our changes</a>
+                     <span id="footerVersion" class="footer-version">{{APP_VERSION}}</span>
+                 </p>
+                 <nav aria-label="Legal and support">
+                     <a href="/privacy">Privacy Policy</a>
+                     <a href="/terms">Terms of Service</a>
+-                    <a id="supportBtn" href="https://codecanyon.net/user/miroslavpejic85" target="_blank" rel="noopener"
+-                        >Support</a
+-                    >
++                    <a id="supportBtn" href="https://troop36scouts.org" target="_blank" rel="noopener">Troop 36</a>
+                 </nav>
+             </div>
+         </footer>

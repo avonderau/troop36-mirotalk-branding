@@ -1,0 +1,73 @@
+--- backend/config.template.js
++++ backend/config.js
+@@ -9,7 +9,7 @@
+ module.exports = {
+     Language: 'en', // https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes
+     App: {
+-        Name: 'MiroTalk WEB',
++        Name: 'Troop 36 Conferencing',
+         Logo: '../Images/logo.png',
+         Image: '../Images/mirotalk-web.png',
+         ShowVersion: true, // show app version in home footer
+@@ -28,7 +28,7 @@
+     },
+     MiroTalk: {
+         P2P: {
+-            Visible: true,
++            Visible: false,
+             Label: 'MiroTalk P2P',
+             Home: 'https://p2p.mirotalk.com',
+             Room: 'https://p2p.mirotalk.com/newcall',
+@@ -42,11 +42,11 @@
+         },
+         SFU: {
+             Visible: true,
+-            Protected: false, // host_protected or user_auth enabled
+-            Label: 'MiroTalk SFU',
+-            Home: 'https://sfu.mirotalk.com',
+-            Room: 'https://sfu.mirotalk.com/newroom',
+-            Join: 'https://sfu.mirotalk.com/join/',
++            Protected: true, // host_protected or user_auth enabled
++            Label: 'Troop 36 Meetings',
++            Home: 'https://meet.troop36scouts.org',
++            Room: 'https://meet.troop36scouts.org/newroom',
++            Join: 'https://meet.troop36scouts.org/join/',
+             GitHub: {
+                 Visible: true,
+                 Repo: 'https://github.com/miroslavpejic85/mirotalksfu',
+@@ -55,7 +55,7 @@
+             },
+         },
+         C2C: {
+-            Visible: true,
++            Visible: false,
+             Label: 'MiroTalk C2C',
+             Home: 'https://c2c.mirotalk.com',
+             Room: 'https://c2c.mirotalk.com/?room=',
+@@ -67,7 +67,7 @@
+             },
+         },
+         BRO: {
+-            Visible: true,
++            Visible: false,
+             Label: 'MiroTalk BRO',
+             Home: 'https://bro.mirotalk.com',
+             Broadcast: 'https://bro.mirotalk.com/broadcast?id=',
+@@ -80,7 +80,7 @@
+             },
+         },
+         CME: {
+-            Visible: true,
++            Visible: false,
+             Label: 'MiroTalk CME',
+             Home: 'https://cme.mirotalk.com',
+             Room: 'https://cme.mirotalk.com/?room=',
+@@ -92,7 +92,7 @@
+             },
+         },
+         RND: {
+-            Visible: true,
++            Visible: false,
+             Label: 'MiroTalk RND',
+             Home: 'https://rnd.mirotalk.com',
+             GitHub: {

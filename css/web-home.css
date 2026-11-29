@@ -1,0 +1,63 @@
+/* Troop 36 overrides for the portal home page. Appended to the recolored upstream home.css. */
+:root {
+    --accent-color: #d9a740;
+    --hover-color: #e8bd62;
+    --hover-ring: rgba(217, 167, 64, 0.3);
+    --hover-bg-strong: rgba(217, 167, 64, 0.12);
+    --hover-bg-emphasis: rgba(217, 167, 64, 0.15);
+    --primary-color: #13201a;
+    --secondary-color: #1b2a22;
+    --input-bg: #101a15;
+}
+html:not([data-theme='light']) .input-group {
+    border-color: rgba(243, 238, 224, 0.1);
+}
+/* Light theme: forest green accent (gold is too light on a pale background). */
+html[data-theme='light'] {
+    --accent-color: #1f6b45;
+    --hover-color: #14271e;
+    --hover-ring: rgba(31, 107, 69, 0.2);
+    --hover-bg-strong: rgba(31, 107, 69, 0.09);
+    --hover-bg-emphasis: rgba(31, 107, 69, 0.11);
+    --primary-color: #f5f3ec;
+    --input-bg: #efede4;
+}
+/* Gold buttons need dark text in the dark theme. */
+html:not([data-theme='light']) #loginBtn,
+html:not([data-theme='light']) #loginBtn:hover,
+html:not([data-theme='light']) #loginBtn i {
+    color: #14271e;
+}
+
+/* Topographic contour background, as in the troop promo video (art: scripts/make_topo.py) */
+body,
+body.home {
+    background:
+        radial-gradient(ellipse at center, rgba(20, 39, 30, 0) 45%, rgba(8, 16, 12, 0.5) 100%),
+        url('../Images/troop36/topo-dark.svg') 0 0 / 1200px repeat,
+        var(--primary-color);
+    background-attachment: fixed;
+}
+html[data-theme='light'] body,
+html[data-theme='light'] body.home {
+    background:
+        url('../Images/troop36/topo-light.svg') 0 0 / 1200px repeat,
+        var(--primary-color);
+    background-attachment: fixed;
+}
+
+/* Keep the footer at the bottom of the window on short pages */
+body.home {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+body.home > .landing-nav,
+body.home > .landing-grid,
+body.home > .landing-footer {
+    width: 100%;
+    box-sizing: border-box;
+}
+body.home > .landing-footer {
+    margin-top: auto;
+}

@@ -1,0 +1,41 @@
+/* Troop 36 overrides for the meetings site sign-in, waiting room and landing pages.
+   Appended to the recolored upstream landing.css, login.css and waitingRoom.css. */
+:root {
+    --t36-green: #14271e;
+    --t36-gold: #d9a740;
+    --t36-cream: #f3eee0;
+}
+/* Replace the upstream geometric art with the Troop 36 logo art. */
+.hero-figure {
+    background: url('../images/troop36/logo-art.png') center / contain no-repeat;
+    filter: none !important;
+}
+.hero-figure > :not(.placeholder),
+.hero-figure::before,
+.hero-figure::after {
+    display: none !important;
+}
+/* Gold buttons need dark text to stay readable. */
+.login-btn,
+.login-btn:hover,
+.login-btn:focus {
+    background: linear-gradient(135deg, #e2b456, var(--t36-gold)) !important;
+    color: var(--t36-green) !important;
+}
+.login-btn i {
+    color: var(--t36-green) !important;
+}
+
+/* Topographic contour background, as in the troop promo video (art: scripts/make_topo.py).
+   Replaces the upstream grid on .body-wrap and the skewed header band. */
+body,
+.body-wrap {
+    background:
+        radial-gradient(ellipse at center, rgba(20, 39, 30, 0) 45%, rgba(8, 16, 12, 0.55) 100%),
+        url('../images/troop36/topo-dark.svg') 0 0 / 1200px repeat,
+        var(--t36-green) !important;
+    background-attachment: fixed !important;
+}
+.site-header::before {
+    display: none !important;
+}

@@ -1,0 +1,23 @@
+# Troop 36 branding overlay for the stock mirotalk/webrtc image.
+# Use together with docker-compose.yml, after copying the repository's branding/
+# folder to ./branding next to this file, applying web/branding.patch and building
+# ./branding/home.html (scripts/apply-branding.sh does all of this):
+#   docker compose -f docker-compose.yml -f docker-compose.branding.yml config --quiet
+#   docker compose -f docker-compose.yml -f docker-compose.branding.yml up -d
+# Every source file must exist first; a missing file makes Docker create an empty directory.
+services:
+  mirotalkwebrtc:
+    volumes:
+      # Referenced by App.Logo, App.Image and OG.image in backend/config.js.
+      - ./branding/troop36:/src/frontend/Images/troop36:ro
+      # Hardcoded in the upstream HTML, so the files themselves are replaced.
+      - ./branding/troop36/favicon.ico:/src/frontend/Images/favicon.ico:ro
+      - ./branding/troop36/apple-touch-icon.png:/src/frontend/Images/apple-touch-icon.png:ro
+      - ./branding/troop36/hero.png:/src/frontend/Images/mirotalk-web-light.png:ro
+      # Home page with the upstream sales copy removed. Built by scripts/apply-branding.sh
+      # from this image's own home.html plus docker/web/home.patch.
+      - ./branding/home.html:/src/frontend/html/home.html:ro
+      # Stylesheets recolored to the Troop 36 palette. Built by scripts/apply-branding.sh
+      # from this image's own CSS plus branding/css/web-home.css.
+      - ./branding/css/home.css:/src/frontend/css/home.css:ro
+      - ./branding/css/common.css:/src/frontend/css/common.css:ro

@@ -1,0 +1,20 @@
+# Troop 36 branding overlay for the stock mirotalk/sfu image.
+# Use together with docker-compose.yml, after copying the repository's branding/
+# folder to ./branding next to this file and merging the branding block of
+# config/sfu.env.example into .env:
+#   docker compose -f docker-compose.yml -f docker-compose.branding.yml config --quiet
+#   docker compose -f docker-compose.yml -f docker-compose.branding.yml up -d
+# Every source file must exist first; a missing file makes Docker create an empty directory.
+services:
+  mirotalksfu:
+    volumes:
+      # Referenced by SITE_ICON_PATH, APPLE_TOUCH_ICON_PATH, PWA_* and OG_IMAGE_URL.
+      - ./branding/troop36:/src/public/images/troop36:ro
+      # The landing page header and footer logo is hardcoded to images/logo.svg.
+      - ./branding/troop36/logo.svg:/src/public/images/logo.svg:ro
+      # Stylesheets recolored to the Troop 36 palette, with the geometric art replaced by
+      # the troop logo. Built by scripts/apply-branding.sh from this image's own CSS
+      # plus branding/css/sfu-pages.css.
+      - ./branding/css/landing.css:/src/public/css/landing.css:ro
+      - ./branding/css/login.css:/src/public/css/login.css:ro
+      - ./branding/css/waitingRoom.css:/src/public/css/waitingRoom.css:ro

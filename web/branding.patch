@@ -1,0 +1,29 @@
+--- backend/config.js
++++ backend/config.js
+@@ -10,18 +10,18 @@
+     Language: 'en', // https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes
+     App: {
+         Name: 'Troop 36 Conferencing',
+-        Logo: '../Images/logo.png',
+-        Image: '../Images/mirotalk-web.png',
++        Logo: '../Images/troop36/logo.png',
++        Image: '../Images/troop36/hero.png',
+         ShowVersion: true, // show app version in home footer
+     },
+     OG: {
+-        type: 'app-webrtc',
+-        siteName: 'MiroTalk WebRTC',
+-        title: 'MiroTalk WEB - Open Source WebRTC Video SaaS Platform',
++        type: 'website',
++        siteName: 'Troop 36 Conferencing',
++        title: 'Troop 36 Conferencing - Scouts BSA Troop 36',
+         description:
+-            'Build your own video SaaS with MiroTalk WEB, an open-source self-hosted WebRTC platform for user accounts, meeting scheduling, dashboards, subscription plans, customer management and branded video communication.',
+-        image: 'https://webrtc.mirotalk.com/Images/mirotalk-web.png',
+-        url: 'https://webrtc.mirotalk.com',
++            'Meeting portal for Scouts BSA Troop 36 (Lake Stevens, WA) leaders to schedule and host troop video meetings.',
++        image: 'https://conf.troop36scouts.org/Images/troop36/og.png',
++        url: 'https://conf.troop36scouts.org',
+     },
+     Author: {
+         Email: 'miroslav.pejic.85@gmail.com',
